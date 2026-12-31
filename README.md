@@ -23,3 +23,5 @@ After you download the datasets, please modify the dir path in `mamba/config/tes
   ```
 
 Then, you can try ```train*_sscs.sh``` or ```test*_sscs.sh``` to evaluate the ```SSUMamba with spatial-spectral continuous scan``` in our paper.
+
+Note on training checkpoints: training saves checkpoints under `ckpts/` (`checkpoint.dirpath` in `mamba/config/config.yaml`), while the optional `checkpoint_best` block that would write to a `best/` directory is currently commented out. `mamba/train.py` still tries to load a best checkpoint immediately after `trainer.fit()`, so a training run ends with `FileNotFoundError: [Errno 2] No such file or directory: 'best'` before the built-in evaluation step. This does not mean training failed - as the maintainer explained in issue #7, use the last checkpoint saved under `ckpts/` (`checkpoint.save_last` is `True`) to test your trained model.
